@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebStart - یادگیری HTML/CSS</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+      fetch https://netlify.ai
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #fffdf7;
+        color: #1a1a2e;
+        font-family: yekan bakh;
+      }
+
+      /* ===== NAV ===== */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 253, 247, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 2px solid #1a1a2e;
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-logo-icon {
+        width: 36px;
+        height: 36px;
+        background: #ff6b6b;
+        border-radius: 8px;
+        border: 2px solid #1a1a2e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: yekan bakh;
+        font-weight: 900;
+        font-size: 16px;
+        color: #fffdf7;
+        box-shadow: 3px 3px 0 #1a1a2e;
+      }
+
+      .nav-logo-text {
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 18px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-family: yekan bakh;
+        font-weight: 700;
+        font-size: 14px;
+        color: #1a1a2e;
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+
+      .nav-links a:hover {
+        color: #ff6b6b;
+      }
+
+      .btn-primary {
+        background: #4ecdc4;
+        border: 2px solid #1a1a2e;
+        border-radius: 8px;
+        padding: 8px 18px;
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+        box-shadow: 3px 3px 0 #1a1a2e;
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+      }
+
+      .btn-primary:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0 #1a1a2e;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        padding: 80px 2rem 60px;
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffe66d;
+        border: 2px solid #1a1a2e;
+        border-radius: 99px;
+        padding: 6px 16px;
+        margin-bottom: 24px;
+        box-shadow: 3px 3px 0 #1a1a2e;
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 13px;
+      }
+
+      h1 {
+        font-family: yekan bakh;
+        font-weight: 900;
+        font-size: 52px;
+        line-height: 1.1;
+        color: #1a1a2e;
+        margin-bottom: 20px;
+        letter-spacing: -0.03em;
+      }
+
+      h1 .highlight {
+        color: #ff6b6b;
+        text-decoration: underline;
+        text-decoration-color: #ffe66d;
+        text-decoration-thickness: 4px;
+      }
+
+      .hero-desc {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #4a4a6a;
+        max-width: 420px;
+        margin-bottom: 36px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .btn-red {
+        background: #ff6b6b;
+        color: #fffdf7;
+        border: 2px solid #1a1a2e;
+        border-radius: 10px;
+        padding: 14px 28px;
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 4px 4px 0 #1a1a2e;
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+      }
+
+      .btn-red:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 #1a1a2e;
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: #1a1a2e;
+        border: 2px solid #1a1a2e;
+        border-radius: 10px;
+        padding: 14px 28px;
+        font-family: yekan bakh;
+        font-weight: 700;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+
+      .btn-outline:hover {
+        background: #f0ede6;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 32px;
+        margin-top: 48px;
+      }
+
+      .stat-num {
+        font-family: yekan bakh;
+        font-weight: 900;
+        font-size: 26px;
+      }
+
+      .stat-label {
+        font-size: 13px;
+        color: #7a7a9a;
+      }
+
+      /* ===== BROWSER MOCKUP ===== */
+      .browser-wrap {
+        position: relative;
+      }
+
+      .geo-square {
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 80px;
+        height: 80px;
+        background: #ffe66d;
+        border: 2px solid #1a1a2e;
+        border-radius: 8px;
+        transform: rotate(15deg);
+        z-index: 0;
+      }
+
+      .geo-circle {
+        position: absolute;
+        bottom: -16px;
+        left: -16px;
+        width: 56px;
+        height: 56px;
+        background: #4ecdc4;
+        border: 2px solid #1a1a2e;
+        border-radius: 50%;
+        z-index: 0;
+      }
+
+      .browser {
+        position: relative;
+        z-index: 1;
+        background: #fff;
+        border: 2px solid #1a1a2e;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 8px 8px 0 #1a1a2e;
+      }
+
+      .browser-chrome {
+        background: #f0ede6;
+        border-bottom: 2px solid #1a1a2e;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 1.5px solid #1a1a2e;
+      }
+      .dot-red {
+        background: #ff6b6b;
+      }
+      .dot-yellow {
+        background: #ffe66d;
+      }
+      .dot-green {
+        background: #4ecdc4;
+      }
+
+      .browser-url {
+        margin-right: 12px;
+        background: #fff;
+        border: 1.5px solid #1a1a2e;
+        border-radius: 6px;
+        padding: 4px 12px;
+        font-size: 12px;
+        color: #7a7a9a;
+        font-family: yekan bakh;
+        flex: 1;
+      }
+
+      .browser-code {
+        padding: 20px 24px;
+        font-family: yekan bakh;
+        font-size: 13px;
+        line-height: 1.7;
+        background: #1a1a2e;
+        color: #e8e3d8;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .browser-output {
+        padding: 20px 24px;
+        border-top: 2px solid #1a1a2e;
+      }
+
+      .output-label {
+        font-size: 11px;
+        color: #7a7a9a;
+        font-family: yekan bakh;
+        margin-bottom: 8px;
+      }
+
+      /* ===== CONCEPTS ===== */
+      .section-concepts {
+        padding: 60px 2rem 80px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 52px;
+      }
+
+      .section-badge {
+        display: inline-block;
+        border: 2px solid #1a1a2e;
+        border-radius: 6px;
+        padding: 4px 14px;
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 13px;
+        margin-bottom: 16px;
+        box-shadow: 3px 3px 0 #1a1a2e;
+        color: #1a1a2e;
+      }
+
+      .section-title {
+        font-family: yekan bakh;
+        font-weight: 900;
+        font-size: 38px;
+        letter-spacing: -0.02em;
+        margin-bottom: 14px;
+      }
+
+      .section-desc {
+        font-size: 16px;
+        color: #7a7a9a;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+      }
+
+      .concept-card {
+        background: #fff;
+        border: 2px solid #1a1a2e;
+        border-radius: 14px;
+        padding: 28px 24px;
+        box-shadow: 5px 5px 0 #1a1a2e;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        cursor: default;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .concept-card:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 8px 8px 0 #1a1a2e;
+      }
+
+      .card-stripe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+      }
+
+      .card-icon {
+        display: inline-flex;
+        border-radius: 10px;
+        width: 52px;
+        height: 52px;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 16px;
+        border: 2px solid;
+      }
+
+      .card-tag {
+        display: inline-block;
+        background: #f0ede6;
+        border: 1.5px solid #1a1a2e;
+        border-radius: 99px;
+        padding: 2px 10px;
+        font-size: 11px;
+        font-family: yekan bakh;
+        font-weight: 800;
+        color: #4a4a6a;
+        float: left;
+      }
+
+      .card-title {
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 19px;
+        margin: 0 0 10px;
+        clear: both;
+      }
+
+      .card-desc {
+        font-size: 14px;
+        line-height: 1.65;
+        color: #4a4a6a;
+        margin: 0 0 18px;
+      }
+
+      .card-code {
+        display: block;
+        font-family: yekan bakh;
+        font-size: 13px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        direction: ltr;
+        text-align: left;
+      }
+
+      /* ===== CODE LESSON ===== */
+      .section-dark {
+        padding: 60px 2rem 80px;
+        background: #1a1a2e;
+      }
+
+      .section-dark .section-title {
+        color: #fffdf7;
+      }
+      .section-dark .section-desc {
+        color: #7a7a9a;
+      }
+
+      .lesson-tabs {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.15s;
+        border: 2px solid;
+      }
+
+      .lesson-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .code-panel {
+        background: #0d0d1a;
+        border: 2px solid #3a3a5e;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .code-header {
+        padding: 14px 20px;
+        border-bottom: 2px solid #3a3a5e;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .code-dots {
+        display: flex;
+        gap: 8px;
+      }
+      .dot-sm {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      pre {
+        padding: 24px;
+        margin: 0;
+        font-family: yekan bakh;
+        font-size: 13px;
+        line-height: 1.75;
+        color: #e8e3d8;
+        overflow-x: auto;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .explain-panel {
+        background: #242440;
+        border: 2px solid #3a3a5e;
+        border-radius: 14px;
+        padding: 28px;
+      }
+
+      .explain-title {
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 19px;
+        color: #fffdf7;
+        margin: 0 0 24px;
+      }
+
+      .explain-items {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .explain-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        flex-direction: row-reverse;
+      }
+
+      .step-num {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: yekan bakh;
+        font-weight: 900;
+        font-size: 13px;
+        color: #1a1a2e;
+      }
+
+      .explain-code {
+        font-family: yekan bakh;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        display: inline-block;
+        margin-bottom: 6px;
+        background: #1a1a2e;
+      }
+
+      .explain-text {
+        font-size: 14px;
+        color: #b0b0d0;
+        line-height: 1.6;
+      }
+
+      /* ===== STEPS ===== */
+      .section-steps {
+        padding: 80px 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        position: relative;
+      }
+
+      .step-card {
+        background: #fff;
+        border: 2px solid #1a1a2e;
+        border-radius: 14px;
+        padding: 28px 22px;
+        box-shadow: 5px 5px 0 #1a1a2e;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+        cursor: default;
+      }
+
+      .step-card:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: 8px 8px 0 #1a1a2e;
+      }
+
+      .step-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+      }
+
+      .step-icon {
+        font-size: 28px;
+      }
+
+      .step-num-big {
+        font-family: yekan bakh;
+        font-weight: 900;
+        font-size: 32px;
+        line-height: 1;
+        opacity: 0.25;
+      }
+
+      .step-title {
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 17px;
+        color: #1a1a2e;
+        margin: 0 0 10px;
+      }
+
+      .step-desc {
+        font-size: 13px;
+        line-height: 1.65;
+        color: #4a4a6a;
+        margin: 0 0 20px;
+      }
+
+      .step-time {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 99px;
+        padding: 4px 12px;
+        border: 1.5px solid;
+      }
+
+      .step-time span {
+        font-family: yekan bakh;
+        font-weight: 700;
+        font-size: 12px;
+        color: #1a1a2e;
+      }
+
+      /* ===== ENCOURAGEMENT ===== */
+      .section-enc {
+        padding: 80px 2rem 100px;
+        background: #f8f5ee;
+        border-top: 2px solid #e8e3d8;
+      }
+
+      .cta-banner {
+        background: #ffe66d;
+        border: 2px solid #1a1a2e;
+        border-radius: 20px;
+        padding: 52px 48px;
+        margin-bottom: 72px;
+        box-shadow: 8px 8px 0 #1a1a2e;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 40px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-title {
+        font-family: yekan bakh;
+        font-weight: 900;
+        font-size: 36px;
+        color: #1a1a2e;
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+      }
+
+      .cta-desc {
+        font-family: yekan bakh;
+        font-size: 17px;
+        color: #3a3a3a;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .btn-dark {
+        background: #1a1a2e;
+        color: #fffdf7;
+        border: 2px solid #1a1a2e;
+        border-radius: 10px;
+        padding: 16px 32px;
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+        white-space: nowrap;
+        width: 100%;
+      }
+
+      .btn-dark:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25);
+      }
+
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .testimonial-card {
+        background: #fff;
+        border: 2px solid #1a1a2e;
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 5px 5px 0 #1a1a2e;
+        transition:
+          transform 0.15s,
+          box-shadow 0.15s;
+      }
+
+      .testimonial-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 7px 7px 0 #1a1a2e;
+      }
+
+      .stars {
+        margin-bottom: 16px;
+        color: #ffe66d;
+        font-size: 16px;
+      }
+
+      .testimonial-quote {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #2a2a4a;
+        margin: 0 0 20px;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-direction: row-reverse;
+      }
+
+      .author-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        border: 2px solid;
+      }
+
+      .author-name {
+        font-family: yekan bakh;
+        font-weight: 800;
+        font-size: 15px;
+      }
+
+      .author-role {
+        font-size: 12px;
+        color: #7a7a9a;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 72px;
+        padding-top: 32px;
+        border-top: 2px dashed #e8e3d8;
+        max-width: 1100px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .browser-wrap {
+          display: none;
+        }
+        .lesson-grid {
+          grid-template-columns: 1fr;
+        }
+        .steps-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cta-banner {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">
+        <div class="nav-logo-icon">&lt;&gt;</div>
+        <span class="nav-logo-text">WebStart</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">درس‌ها</a></li>
+        <li><a href="#">مفاهیم</a></li>
+        <li><a href="#">تمرین</a></li>
+        <li><button class="btn-primary">شروع رایگان</button></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">✨ مناسب برای مبتدیان</div>
+        <h1>
+          طراحی وب را از<br />
+          <span class="highlight">صفر</span> یاد بگیر
+        </h1>
+        <p class="hero-desc">
+          با HTML و CSS قدم به قدم پیش برو. هیچ پیش‌نیازی لازم نیست — فقط
+          کنجکاوی!
+        </p>
+        <div class="hero-buttons">
+          <button class="btn-red">شروع اولین درس ←</button>
+          <button class="btn-outline">مشاهده مثال‌ها</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">٢٤</div>
+            <div class="stat-label">درس رایگان</div>
+          </div>
+          <div>
+            <div class="stat-num">١٢k+</div>
+            <div class="stat-label">دانش‌آموز</div>
+          </div>
+          <div>
+            <div class="stat-num">٤.٩</div>
+            <div class="stat-label">امتیاز</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="browser-wrap">
+        <div class="geo-square"></div>
+        <div class="geo-circle"></div>
+        <div class="browser">
+          <div class="browser-chrome">
+            <div class="dot dot-red"></div>
+            <div class="dot dot-yellow"></div>
+            <div class="dot dot-green"></div>
+            <div class="browser-url">my-first-website.html</div>
+          </div>
+          <div class="browser-code">
+            <span style="color: #7a7a9a">1 </span
+            ><span style="color: #ff6b6b">&lt;</span
+            ><span style="color: #4ecdc4">h1</span
+            ><span style="color: #ff6b6b">&gt;</span
+            ><span style="color: #ffe66d">سلام دنیا!</span
+            ><span style="color: #ff6b6b">&lt;/</span
+            ><span style="color: #4ecdc4">h1</span
+            ><span style="color: #ff6b6b">&gt;</span><br />
+            <span style="color: #7a7a9a">2 </span
+            ><span style="color: #ff6b6b">&lt;</span
+            ><span style="color: #4ecdc4">p</span
+            ><span style="color: #ff6b6b">&gt;</span>اولین صفحه من<span
+              style="color: #ff6b6b"
+              >&lt;/</span
+            ><span style="color: #4ecdc4">p</span
+            ><span style="color: #ff6b6b">&gt;</span><br />
+            <span style="color: #7a7a9a">3 </span
+            ><span style="color: #ff6b6b">&lt;</span
+            ><span style="color: #4ecdc4">style</span
+            ><span style="color: #ff6b6b">&gt;</span><br />
+            <span style="color: #7a7a9a">4 </span
+            ><span style="color: #a78bfa"> h1</span> {<br />
+            <span style="color: #7a7a9a">5 </span
+            ><span style="color: #4ecdc4"> color</span>:
+            <span style="color: #ffe66d">#ff6b6b</span>;<br />
+            <span style="color: #7a7a9a">6 </span> }<br />
+            <span style="color: #7a7a9a">7 </span
+            ><span style="color: #ff6b6b">&lt;/</span
+            ><span style="color: #4ecdc4">style</span
+            ><span style="color: #ff6b6b">&gt;</span>
+          </div>
+          <div class="browser-output">
+            <div class="output-label">// خروجی</div>
+            <h2
+              style="
+                color: #ff6b6b;
+                font-family: &quot;Nunito&quot;, sans-serif;
+                font-size: 22px;
+                margin: 0;
+              "
+            >
+              سلام دنیا!
+            </h2>
+            <p style="color: #4a4a6a; margin: 6px 0 0; font-size: 14px">
+              اولین صفحه من
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEPTS -->
+    <section class="section-concepts">
+      <div class="section-header">
+        <div class="section-badge" style="background: #4ecdc4">مفاهیم پایه</div>
+        <h2 class="section-title">چه چیزی یاد می‌گیری؟</h2>
+        <p class="section-desc">
+          چهار مفهوم اصلی که هر وب‌ساز مبتدی باید بداند
+        </p>
+      </div>
+      <div class="cards-grid">
+        <div class="concept-card">
+          <div class="card-stripe" style="background: #ff6b6b"></div>
+          <div
+            class="card-icon"
+            style="background: #ff6b6b22; border-color: #ff6b6b"
+          >
+            🏗️
+          </div>
+          <div class="card-tag">گام ۱</div>
+          <h3 class="card-title">ساختار HTML</h3>
+          <p class="card-desc">
+            HTML استخوان‌بندی صفحه‌ات را می‌سازد — عناوین، پاراگراف‌ها، لینک‌ها
+            و دکمه‌ها.
+          </p>
+          <code
+            class="card-code"
+            style="
+              background: #1a1a2e;
+              color: #ff6b6b;
+              border: 1.5px solid #ff6b6b;
+            "
+            >&lt;h1&gt;عنوان&lt;/h1&gt;</code
+          >
+        </div>
+        <div class="concept-card">
+          <div class="card-stripe" style="background: #4ecdc4"></div>
+          <div
+            class="card-icon"
+            style="background: #4ecdc422; border-color: #4ecdc4"
+          >
+            🎨
+          </div>
+          <div class="card-tag">گام ۲</div>
+          <h3 class="card-title">استایل با CSS</h3>
+          <p class="card-desc">
+            CSS رنگ، فونت، فاصله و اندازه المان‌ها را کنترل می‌کند.
+          </p>
+          <code
+            class="card-code"
+            style="
+              background: #1a1a2e;
+              color: #4ecdc4;
+              border: 1.5px solid #4ecdc4;
+            "
+            >color: red;</code
+          >
+        </div>
+        <div class="concept-card">
+          <div class="card-stripe" style="background: #a78bfa"></div>
+          <div
+            class="card-icon"
+            style="background: #a78bfa22; border-color: #a78bfa"
+          >
+            📦
+          </div>
+          <div class="card-tag">گام ۳</div>
+          <h3 class="card-title">باکس مدل</h3>
+          <p class="card-desc">
+            هر المان یک جعبه است: padding، border و margin آن را شکل می‌دهند.
+          </p>
+          <code
+            class="card-code"
+            style="
+              background: #1a1a2e;
+              color: #a78bfa;
+              border: 1.5px solid #a78bfa;
+            "
+            >padding: 16px;</code
+          >
+        </div>
+        <div class="concept-card">
+          <div class="card-stripe" style="background: #ffe66d"></div>
+          <div
+            class="card-icon"
+            style="background: #ffe66d22; border-color: #ffe66d"
+          >
+            📐
+          </div>
+          <div class="card-tag">گام ۴</div>
+          <h3 class="card-title">Flexbox</h3>
+          <p class="card-desc">
+            با Flexbox المان‌ها را کنار هم یا روی هم به‌راحتی مرتب کن.
+          </p>
+          <code
+            class="card-code"
+            style="
+              background: #1a1a2e;
+              color: #ffe66d;
+              border: 1.5px solid #ffe66d;
+            "
+            >display: flex;</code
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section-steps">
+      <div style="margin-bottom: 52px">
+        <div class="section-badge" style="background: #a78bfa">
+          مسیر یادگیری
+        </div>
+        <h2 class="section-title" style="margin-top: 16px">از صفر تا وب‌ساز</h2>
+        <p class="section-desc">چهار گام ساده برای شروع سفر وب‌سازی‌ات</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-icon">🏗️</span>
+            <span class="step-num-big" style="color: #ff6b6b">۰۱</span>
+          </div>
+          <h3 class="step-title">ساختار HTML را بساز</h3>
+          <p class="step-desc">
+            یاد بگیر چطور با تگ‌های HTML صفحه‌ات را ساختاربندی کنی — عنوان،
+            پاراگراف، لیست و لینک.
+          </p>
+          <div
+            class="step-time"
+            style="background: #ff6b6b18; border-color: #ff6b6b"
+          >
+            ⏱ <span>10 ساعت</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-icon">🎨</span>
+            <span class="step-num-big" style="color: #4ecdc4">۰۲</span>
+          </div>
+          <h3 class="step-title">CSS اضافه کن</h3>
+          <p class="step-desc">
+            رنگ، فونت، و فاصله‌گذاری را با CSS کنترل کن. صفحه‌ات را زیبا کن!
+          </p>
+          <div
+            class="step-time"
+            style="background: #4ecdc418; border-color: #4ecdc4"
+          >
+            ⏱ <span>11 ساعت</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-icon">📐</span>
+            <span class="step-num-big" style="color: #a78bfa">۰۳</span>
+          </div>
+          <h3 class="step-title">چیدمان یاد بگیر</h3>
+          <p class="step-desc">
+            با Flexbox و Grid المان‌ها را دقیقاً جایی که می‌خواهی قرار بده.
+          </p>
+          <div
+            class="step-time"
+            style="background: #a78bfa18; border-color: #a78bfa"
+          >
+            ⏱ <span>6 ساعت</span>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-icon">🚀</span>
+            <span class="step-num-big" style="color: #ffe66d">۰۴</span>
+          </div>
+          <h3 class="step-title">پروژه واقعی بساز</h3>
+          <p class="step-desc">
+            یک وب‌سایت شخصی کامل از صفر بساز و آن را آنلاین منتشر کن.
+          </p>
+          <div
+            class="step-time"
+            style="background: #ffe66d18; border-color: #ffe66d"
+          >
+            ⏱ <span>4 ساعت</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENCOURAGEMENT -->
+    <section class="section-enc">
+      <div class="cta-banner" style="margin-bottom: 72px">
+        <div>
+          <h2 class="cta-title">آماده‌ای شروع کنی؟ 🚀</h2>
+          <p class="cta-desc">
+            اولین درس رایگانه. هیچ کارت اعتباری لازم نیست. فقط شروع کن!
+          </p>
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 200px;
+          "
+        >
+          <button class="btn-dark">شروع رایگان ←</button>
+          <p
+            style="
+              text-align: center;
+              font-size: 12px;
+              color: #6a6a6a;
+              margin: 0;
+            "
+          >
+            بدون نیاز به ثبت‌نام
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 44px">
+        <h3
+          style="
+            font-family: yekan bakh;
+            font-weight: 900;
+            font-size: 30px;
+            color: #1a1a2e;
+            margin: 0 0 8px;
+          "
+        >
+          دانش‌آموزان چه می‌گویند؟
+        </h3>
+        <p style="font-size: 15px; color: #7a7a9a; margin: 0">
+          تجربه واقعی یادگیرندگان ما
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "بعد از ۲ ماه تونستم اولین وب‌سایتم رو بسازم. خیلی ساده و واضح توضیح
+            داده شده!"
+          </p>
+          <div class="testimonial-author">
+            <div
+              class="author-avatar"
+              style="background: #ff6b6b22; border-color: #ff6b6b"
+            >
+              👩‍💻
+            </div>
+            <div>
+              <div class="author-name">سارا محمدی</div>
+              <div class="author-role">دانشجوی مدیریت</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "از طراحی گرافیک به وب‌سازی اومدم. این دوره کمک کرد خیلی سریع‌تر یاد
+            بگیرم."
+          </p>
+          <div class="testimonial-author">
+            <div
+              class="author-avatar"
+              style="background: #4ecdc422; border-color: #4ecdc4"
+            >
+              👨‍🎨
+            </div>
+            <div>
+              <div class="author-name">علی رضایی</div>
+              <div class="author-role">طراح گرافیک</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "فکر می‌کردم کدنویسی سخته ولی HTML خیلی خوبه. الان دارم وبسایت کلاسم
+            رو می‌سازم!"
+          </p>
+          <div class="testimonial-author">
+            <div
+              class="author-avatar"
+              style="background: #a78bfa22; border-color: #a78bfa"
+            >
+              👩‍🏫
+            </div>
+            <div>
+              <div class="author-name">نرگس احمدی</div>
+              <div class="author-role">معلم دبیرستان</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-logo">
+          <div class="nav-logo-icon">&lt;&gt;</div>
+          <span class="nav-logo-text">WebStart</span>
+        </div>
+        <p style="font-size: 13px; color: #9a9ab0">
+          ساخته شده با ❤️ برای یادگیرندگان فارسی‌ زبان
+        </p>
+      </footer>
+    </section>
+  </body>
+</html>
